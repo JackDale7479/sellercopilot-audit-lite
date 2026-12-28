@@ -1,0 +1,22 @@
+{
+  "manifest_version": "0.3",
+  "name": "sellercopilot-audit-lite",
+  "display_name": "SellerCopilot Audit Lite",
+  "version": "0.1.0",
+  "description": "Free local MCP tool: audit_listing scores eBay/Etsy/Amazon/Shopify listings 0-100 with concrete fixes. No network, no API key.",
+  "author": { "name": "SellerCopilot" },
+  "homepage": "https://sellercopilot.gumroad.com/l/sellercopilot-mcp-kit",
+  "repository": { "type": "git", "url": "https://github.com/JackDale7479/sellercopilot-audit-lite" },
+  "license": "MIT",
+  "server": {
+    "type": "python",
+    "entry_point": "sellercopilot_audit_lite.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": ["${__dirname}/sellercopilot_audit_lite.py"]
+    }
+  },
+  "tools": [
+    { "name": "audit_listing", "description": "Score a marketplace listing 0-100 and return concrete fixes." }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.JackDale7479/sellercopilot-audit-lite",
+  "title": "SellerCopilot Audit Lite",
+  "description": "Free local MCP tool scoring eBay/Etsy/Amazon/Shopify listings 0-100 with concrete fixes.",
+  "repository": {
+    "url": "https://github.com/JackDale7479/sellercopilot-audit-lite",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/JackDale7479/sellercopilot-audit-lite/releases/download/v0.1.0/sellercopilot-audit-lite.mcpb",
+      "fileSha256": "b3b5d1c30372e9f5886fef7a76457a1c25323e60d6f382fb1d261cce1d635af6",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
