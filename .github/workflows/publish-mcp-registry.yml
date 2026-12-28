@@ -1,0 +1,22 @@
+name: Publish to MCP Registry
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Verify release asset hash matches server.json
+        run: |
+          curl -L -o /tmp/sellercopilot-audit-lite.mcpb "https://github.com/JackDale7479/sellercopilot-audit-lite/releases/download/v0.1.0/sellercopilot-audit-lite.mcpb"
+          echo "b3b5d1c30372e9f5886fef7a76457a1c25323e60d6f382fb1d261cce1d635af6  /tmp/sellercopilot-audit-lite.mcpb" | sha256sum -c -
+      - name: Login (GitHub OIDC) and publish
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
